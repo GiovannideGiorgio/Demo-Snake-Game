@@ -1,0 +1,33 @@
+
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build Snake Game",
+            "type": "shell",
+            "command": "D:/Downloads/x86_64-16.2.0-release-mcf-seh-ucrt-rt_v14-rev1/mingw64/bin/g++.exe",
+            "args": [
+                "-std=c++14",
+                "-g",
+                "${workspaceFolder}/main.cpp",
+                "${workspaceFolder}/Game.cpp",
+                "${workspaceFolder}/Snake.cpp",
+                "${workspaceFolder}/Food.cpp",
+                "${workspaceFolder}/Map.cpp",
+                "${workspaceFolder}/SaveLoad.cpp",
+                "-o",
+                "${workspaceFolder}/Snake.exe"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        }
+    ]
+}
