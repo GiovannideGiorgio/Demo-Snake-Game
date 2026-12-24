@@ -9,17 +9,19 @@ Food::Food() {
 }
 
 void Food::spawn() {
-    position={
-        rand() % 18+1,
-        rand() % 38+1
+    position = {
+        rand() % 18 + 1,
+        rand() % 38 + 1
     };
-    int r=rand() % 10;
+
+    int r = rand() % 10;
+
     if (r < 2)
-        type=BONUS;
+        type = BONUS;
     else if (r < 4)
-        type=POISON;
+        type = POISON;
     else
-        type=NORMAL;
+        type = NORMAL;
 }
 
 pair<int, int> Food::getPosition() {
@@ -31,9 +33,9 @@ FoodType Food::getType() {
 }
 
 void Food::setPosition(pair<int, int> p) {
-    position=p;
+    position = p;
 }
 
 void Food::setType(FoodType t) {
-    type=t;
+    type = t;
 }
