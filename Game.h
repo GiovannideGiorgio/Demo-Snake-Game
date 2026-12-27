@@ -5,7 +5,8 @@
 #include "Snake.h"
 #include "Food.h"
 
-class Game {
+class Game 
+{
 private:
     Snake snake;
     Food food;

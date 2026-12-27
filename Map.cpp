@@ -6,7 +6,8 @@
 #include <utility>
 using namespace std;
 
-void setColor(int color) {
+void setColor(int color) 
+{
     HANDLE hConsole=GetStdHandle(STD_OUTPUT_HANDLE);
     SetConsoleTextAttribute(hConsole, color);
 }
