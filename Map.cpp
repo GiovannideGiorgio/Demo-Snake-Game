@@ -1,4 +1,4 @@
-
+#define WIN32_LEAN_AND_MEAN
 #include "Map.h"
 #include <iostream>
 #include <windows.h>
@@ -7,7 +7,7 @@
 using namespace std;
 
 void setColor(int color) {
-    HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
+    HANDLE hConsole=GetStdHandle(STD_OUTPUT_HANDLE);
     SetConsoleTextAttribute(hConsole, color);
 }
 
@@ -20,36 +20,36 @@ void setColor(int color) {
 void Map::draw(Snake &snake, Food &food, int score) {
     system("cls");
 
-    deque<pair<int, int>> body = snake.getBody();
-    pair<int, int> pos = food.getPosition();
+    deque<pair<int, int>> body=snake.getBody();
+    pair<int, int> pos=food.getPosition();
 
     setColor(15);
-    cout << "========== SNAKE GAME ==========\n";
+    cout<<"========== SNAKE GAME ==========\n";
 
     setColor(RESET);
-    cout << "Score: " << score << "\n";
+    cout<<"Score: "<<score<<"\n";
 
-    for (int i = 0; i <= 21; i++) {
-        for (int j = 0; j <= 41; j++) {
+    for (int i=0; i <= 21; i++) {
+        for (int j=0; j <= 41; j++) {
             if (i == 0 || i == 21 || j == 0 || j == 41) {
                 setColor(RESET);
-                cout << "#";
+                cout<<"#";
             }
             else {
-                bool printed = false;
-                for (int k = 0; k < (int)body.size(); k++) {
+                bool printed=false;
+                for (int k=0; k < (int)body.size(); k++) {
                     if (body[k].first == i && body[k].second == j) {
 
                         setColor(GREEN);
 
                         if (k == 0) {
-                            cout << "O"; // Dau ran
+                            cout<<"O"; // Dau ran
                         }
                         else {
-                            cout << "o"; // Than ran
+                            cout<<"o"; // Than ran
                         }
 
-                        printed = true;
+                        printed=true;
                         break;
                     }
                 }
@@ -61,24 +61,24 @@ void Map::draw(Snake &snake, Food &food, int score) {
 
                     if (food.getType() == BONUS) {
                         setColor(YELLOW);
-                        cout << "$";
+                        cout<<"$";
                     }
                     else if (food.getType() == POISON) {
                         setColor(RED);
-                        cout << "X";
+                        cout<<"X";
                     }
                     else {
                         setColor(ORANGE);
-                        cout << "*";
+                        cout<<"*";
                     }
                 }
                 else {
                     setColor(RESET);
-                    cout << " ";
+                    cout<<" ";
                 }
             }
         }
-        cout << endl;
+        cout<<endl;
     }
     setColor(RESET);
 }

@@ -4,6 +4,7 @@
 
 #include <iostream>
 #include <conio.h>
+#define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #include <chrono>
 
@@ -11,61 +12,57 @@ using namespace std;
 using namespace chrono;
 
 Game::Game() {
-    score = 0;
-    speed = 150;
+    score=0;
+    speed=150;
 }
 
 void Game::start(int mode, bool loadGame) {
     if (loadGame) {
         if (!SaveLoad::load(snake, food, score)) {
-            cout << "Khong tim thay savegame!\n";
+            cout<<"Cannot find previous game!\n";
             Sleep(1500);
             return;
         }
     }
 
-    auto startTime = steady_clock::now();
-    auto lastMove = startTime;
-    auto bonusTime = startTime;
+    auto startTime=steady_clock::now();
+    auto lastMove=startTime;
+    auto bonusTime=startTime;
 
-    bool running = true;
-    bool bonusActive = (food.getType() == BONUS);
+    bool running=true;
+    bool bonusActive=(food.getType() == BONUS);
 
-    const int target = 20;
-    const int timeLimit = 60;
+    const int target=20;
+    const int timeLimit=60;
 
-    while (running) {
-        auto now = steady_clock::now();
-
-        // Thoi gian che do Time
-        int elapsed = duration_cast<seconds>(
+    while (running) 
+    {
+        auto now=steady_clock::now();
+        int elapsed=duration_cast<seconds>(
             now - startTime).count();
 
-        if (mode == 2 && elapsed >= timeLimit) {
-            cout << "\nHet gio!\n";
+        if (mode == 2 && elapsed >= timeLimit) 
+        {
+            cout<<"\nHet gio!\n";
             break;
         }
-
-        // Gioi han thoi gian cua moi vang
-        if (bonusActive &&
-            duration_cast<seconds>(now - bonusTime).count() >= 5) {
+        if (bonusActive && duration_cast<seconds>(now - bonusTime).count() >= 5) 
+        {
             food.spawn();
-            bonusActive = (food.getType() == BONUS);
-            bonusTime = now;
+            bonusActive=(food.getType() == BONUS);
+            bonusTime=now;
         }
-
-        // Nhan phim
-        if (_kbhit()) {
-            char key = toupper(_getch());
+        if (_kbhit()) 
+        {
+            char key=toupper(_getch());
 
             if (key == 'P') {
                 system("cls");
-                cout << "1. Tiep tuc\n";
-                cout << "2. Luu va thoat\n";
+                cout<<"1. Continue\n";
+                cout<<"2. Save and Exit\n";
+                char choice=_getch();
 
-                char choice = _getch();
-
-                if (choice == '2') {
+                if (choice=='2') {
                     SaveLoad::save(snake, food, score);
                     return;
                 }
@@ -74,77 +71,61 @@ void Game::start(int mode, bool loadGame) {
                 snake.changeDirection(key);
             }
         }
-
-        // Toc do di chuyen
-        if (duration_cast<milliseconds>(
-            now - lastMove).count() >= speed) {
-
-            auto head = snake.getBody().front();
-            bool grow = false;
-
+        if (duration_cast<milliseconds>(now - lastMove).count() >= speed) 
+        {
+            auto head=snake.getBody().front();
+            bool grow=false;
             if (head == food.getPosition()) {
-                FoodType type = food.getType();
+                FoodType type=food.getType();
 
                 if (type == NORMAL) {
                     score += 1;
-                    grow = true;
+                    grow=true;
                 }
                 else if (type == BONUS) {
                     score += 3;
-                    grow = true;
+                    grow=true;
                 }
                 else {
                     score -= 2;
-                    if (score < 0) score = 0;
+                    if (score < 0) score=0;
 
                     snake.cutTail();
-                    speed = min(250, speed + 40);
+                    speed=min(250, speed + 40);
                 }
-
                 food.spawn();
-                bonusActive = (food.getType() == BONUS);
-                bonusTime = now;
+                bonusActive=(food.getType() == BONUS);
+                bonusTime=now;
             }
-
             snake.move(grow);
-
             if (snake.checkCollision()) {
-                running = false;
+                running=false;
             }
-
-            lastMove = now;
+            lastMove=now;
         }
-
         Map::draw(snake, food, score);
-
-        cout << "Mode: "
-             << (mode == 1 ? "Classic" : "Time") << "\n";
+        cout<<"Mode: "
+            <<(mode == 1 ? "Classic" : "Stopwatch")<<"\n";
 
         if (mode == 2) {
-            cout << "Time: " << timeLimit - elapsed
-                 << " seconds\n";
-            cout << "Target: " << target << " points\n";
+            cout<<"Time: "<<timeLimit - elapsed
+                <<" seconds\n";
+            cout<<"Target: "<<target<<" points\n";
         }
 
         Sleep(10);
-
-        // Dat muc tieu
         if (mode == 2 && score == target) {
-            cout << "\nCHIEN THANG!\n";
+            cout<<"\nVICTORY!\n";
             break;
         }
-
         if (mode == 2 && score > target) {
-            cout << "\nVuot qua diem muc tieu!\n";
+            cout<<"\nPassed the point target!\n";
             break;
         }
     }
-
-    cout << "\nGAME OVER!\n";
-    cout << "Final Score: " << score << "\n";
-
+    cout<<"\nGAME OVER!\n";
+    cout<<"Final Score: "<<score<<"\n";
     SaveLoad::saveScore(score);
-
     system("pause");
 }
 
@@ -152,45 +133,36 @@ void Game::menu() {
     int choice, mode;
 
     do {
-        system("cls");
+        system("cls");//command for clearing console screen before a new menu is displayed
+        cout<<"         SNAKE GAME\n";
+        cout<<"============================\n";
+        cout<<"1. Play Classic Mode (Highest Score)\n";
+        cout<<"2. Play Stopwatch Mode (Best of 60 seconds)\n";
+        cout<<"3. Load Game\n";
+        cout<<"4. Exit\n";
+        cout<<"============================\n";
+        cout<<"Enter your choice: ";
 
-        cout << "============================\n";
-        cout << "       SNAKE GAME\n";
-        cout << "============================\n";
-        cout << "1. Choi Classic\n";
-        cout << "2. Choi Time (60 seconds)\n";
-        cout << "3. Load Game\n";
-        cout << "4. Thoat\n";
-        cout << "============================\n";
-        cout << "Lua chon: ";
-
-        cin >> choice;
-
+        cin>>choice;
         switch (choice) {
         case 1:
             start(1);
             break;
-
         case 2:
             start(2);
             break;
-
         case 3:
-            cout << "1. Classic | 2. Time: ";
-            cin >> mode;
-
+            cout<<"1. Classic | 2. Stopwatch: ";
+            cin>>mode;
             if (mode == 1 || mode == 2)
                 start(mode, true);
             break;
-
         case 4:
-            cout << "Tam biet!\n";
+            cout<<"Goodbye!\n";
             break;
-
         default:
-            cout << "Lua chon khong hop le!\n";
+            cout<<"Invalid choice!\n";
             Sleep(1000);
         }
-
     } while (choice != 4);
 }

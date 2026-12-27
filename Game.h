@@ -15,7 +15,7 @@ private:
 public:
     Game();
 
-    void start(int mode, bool loadGame = false);
+    void start(int mode, bool loadGame=false);
     void menu();
 };
 
